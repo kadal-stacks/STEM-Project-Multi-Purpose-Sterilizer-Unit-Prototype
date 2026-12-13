@@ -1,18 +1,16 @@
-# Libraries
+# Library
 
-This folder is for code that could be used in another project as it is. It is empty: the modules for this board are in [src/drivers](../src/README.md).
+Folder ini disediakan untuk pustaka mandiri yang dapat dipakai pada proyek lain. Modul khusus papan ini berada di [src/drivers](../src/drivers/README.md).
 
-Give each library its own folder:
+Setiap pustaka ditempatkan pada folder tersendiri dengan susunan berikut.
 
 ```text
 lib/
-└── example_library/
+└── nama_pustaka/
     ├── library.json
     ├── README.md
-    ├── include/    Public headers
+    ├── include/
     └── src/
 ```
 
-PlatformIO finds and builds libraries here automatically. A driver is worth moving from `src/drivers/` once it no longer depends on this board's pins. `lcd` and `debounce` are the likeliest candidates.
-
-Further reading: [PlatformIO guide to creating libraries](https://docs.platformio.org/en/latest/librarymanager/creating.html).
+PlatformIO menemukan dan mengompilasi pustaka di folder ini secara otomatis. Panduan lengkap tersedia pada [dokumentasi PlatformIO](https://docs.platformio.org/en/latest/librarymanager/creating.html).

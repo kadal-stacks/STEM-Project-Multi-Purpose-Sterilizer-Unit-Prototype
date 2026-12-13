@@ -1,88 +1,119 @@
-# Multi-Purpose Sterilizer Unit Prototype
-
-A student STEM project: a timer controller for a UV treatment box, built around an STC8G1K08A 8051 microcontroller, a 16x2 I2C LCD and a 5 V relay. The control board is soldered on a 7x9 cm protoboard. The firmware has not been written yet.
+# STEM Project: Multi-Purpose Sterilizer Unit Prototype
 
 <p align="center">
-  <img src="docs/images/prototype-protoboard.jpeg" alt="Assembled control board: 16x2 LCD, green and grey push buttons, STC8G1K08A on an SOP8 adapter, buzzer, relay and screw terminals on a 7x9 cm protoboard" width="420" />
-  <br /><sub>The assembled control board, December 2026</sub>
+  <img src="https://img.shields.io/badge/Repository-GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="Repository hosted on GitHub" />
+  <img src="https://img.shields.io/badge/Stage-Prototype-0F766E?style=flat-square" alt="Project stage: prototype" />
+  <img src="https://img.shields.io/badge/License-Unlicense-64748b?style=flat-square" alt="Project source license: The Unlicense" />
 </p>
 
-> [!WARNING]
-> **Do not connect mains voltage or a lamp to this board yet.** The relay closes at power-up before any firmware runs, there is no independent door interlock, and the relay contacts share a protoboard with the 5 V circuit. See [open issues](#open-issues).
+> A student engineering research project exploring a modular, multi-purpose treatment chamber with an embedded controller. The design and its performance are still under study.
 
-## Status
+## Prototype
 
-Last reviewed 13 December 2026.
+<table>
+  <tr>
+    <td align="center" width="40%">
+      <img src="docs/images/prototype-protoboard.jpeg" alt="Assembled control board with a 16x2 LCD, two push buttons, STC8G1K08A, buzzer, relay and screw terminals" width="260" />
+      <br /><sub><b>Control board</b><br />Hand-wired on a 7x9 cm protoboard, December 2026</sub>
+    </td>
+    <td align="center" width="60%">
+      <a href="docs/schematic/STC8_BoxTimer.pdf">
+        <img src="docs/schematic/STC8_BoxTimer.png" alt="Schematic of the STC8_BoxTimer control board" width="440" />
+      </a>
+      <br /><sub><b>STC8_BoxTimer schematic</b><br />Exported from KiCad, select for the PDF</sub>
+    </td>
+  </tr>
+</table>
 
-| Part | Status | Where |
-|---|---|---|
-| Schematic | Done (`STC8_BoxTimer`). ERC reports 0 errors | [hardware/STC8_BoxTimer](hardware/STC8_BoxTimer) |
-| Control board | Soldered on protoboard. No test results recorded | [photo](docs/images/prototype-protoboard.jpeg) |
-| PCB layout | Footprints placed only: no tracks, no board outline | [hardware/README.md](hardware/README.md) |
-| Components | Bought, Rp144.935 in total | [docs/bom.md](docs/bom.md) |
-| Firmware | Folder structure and build configuration only. Every source file is empty | [firmware/README.md](firmware/README.md) |
-| Lamp | 15 W BLB bulb bought. This is UV-A, which is not germicidal | [docs/bom.md](docs/bom.md#lampu-blb-bukan-lampu-uv-c) |
-| Enclosure and interlock | Not started | |
+## Visual references
 
-## Circuit
+The photographs below are **real reference images found on Wikimedia Commons**, not images of our prototype. They provide context for existing UV treatment equipment and possible emitter types. Product specifications in a photo must not be taken as the specification for our own design.
 
-| Block | Part | MCU pins |
-|---|---|---|
-| Controller | STC8G1K08A-36I, SOP8 on a DIP adapter, 5 V | |
-| Display | LCD 1602 with I2C backpack | P3.3 (SDA), P3.2 (SCL) |
-| Buttons | SW1, SW2, shared with the ISP header | P3.0, P3.1 |
-| Buzzer | BZ1 | P5.4 |
-| Relay | K1, switched by a 2N7000 | P5.5 |
-| External switch | J3, forces the relay off when closed | P5.5 (same net) |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://commons.wikimedia.org/wiki/File:UV_STERILIZER_BOX_PHILIPS.jpg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/UV_STERILIZER_BOX_PHILIPS.jpg/500px-UV_STERILIZER_BOX_PHILIPS.jpg" alt="Photograph of a commercial enclosed UV treatment cabinet" width="300" />
+      </a>
+      <br /><sub><b>Enclosed UV cabinet</b><br />PT SUM HING INDONESIA · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://commons.wikimedia.org/wiki/File:UV_Sterilisation.jpg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/UV_Sterilisation.jpg/960px-UV_Sterilisation.jpg" alt="UV treatment of pipettes and tips inside a biosafety cabinet" width="300" />
+      </a>
+      <br /><sub><b>UV treatment in a cabinet</b><br />Orla Keogh · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://commons.wikimedia.org/wiki/File:Germicidal_Lamp_1.jpg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Germicidal_Lamp_1.jpg" alt="Photograph of a compact germicidal fluorescent lamp" width="300" />
+      </a>
+      <br /><sub><b>Germicidal fluorescent lamp</b><br />Atlant · <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://commons.wikimedia.org/wiki/File:UV-C_LED_lamp.jpg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/UV-C_LED_lamp.jpg" alt="Photograph of a UV-C LED module with heatsink and power connection" width="240" />
+      </a>
+      <br /><sub><b>UV-C LED module</b><br />Morrow363 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></sub>
+    </td>
+  </tr>
+</table>
 
-![STC8_BoxTimer schematic](docs/schematic/STC8_BoxTimer.png)
+<sub>Image attribution and licensing details are listed in the [component price study](docs/archive/studi-harga-komponen.md#15-sumber-dan-lisensi-gambar). Images are linked from their original Wikimedia Commons files and are not endorsements or proposed final components.</sub>
 
-The full pin map, connector pinouts and relay behaviour are in [docs/rangkaian.md](docs/rangkaian.md) (in Indonesian). A [PDF of the schematic](docs/schematic/STC8_BoxTimer.pdf) is also available.
+## Documentation
 
-## Getting started
+Each folder has its own README with its contents, specifications and usage. The folder documentation is written in Indonesian.
 
-Open the hardware: install KiCad 10 and open `hardware/STC8_BoxTimer/STC8_BoxTimer.kicad_pro`.
+| Folder | Contents |
+|---|---|
+| [`hardware/`](hardware/README.md) | KiCad projects and third-party libraries |
+| [`hardware/STC8_BoxTimer/`](hardware/STC8_BoxTimer/README.md) | **Current design:** specifications, pin map, connectors and parts list |
+| [`firmware/`](firmware/README.md) | PlatformIO project: build, programming and source structure |
+| [`docs/`](docs/README.md) | Schematic exports, photos, datasheet and purchase records |
+| [`docs/bom.md`](docs/bom.md) | Actual component purchases, Rp144.935 in total |
+| [`docs/archive/`](docs/archive/README.md) | Earlier schematics, design notes and the component price study |
 
-Build the firmware with [PlatformIO](https://platformio.org/):
+> **Hardware note:** the prototype uses the STC8G1K08A-36I in an SOP8 package, mounted on an SOP8-to-DIP8 adapter. Earlier drafts specified the DFN8 package.
+>
+> **Image policy:** the photographs under *Visual references* are external reference imagery from Wikimedia Commons. They are not images of this prototype and are not endorsements of the project. Attribution and license links are documented in the price study.
 
-```powershell
-pio run -d firmware
-```
+## Hardware marks
 
-This succeeds today but produces a 0-byte program, because the sources are empty. Programming steps are in [firmware/README.md](firmware/README.md).
+<p align="center">
+  <img src="https://img.shields.io/badge/Selected%20MCU-STC8G1K08A-2563eb?style=flat-square" alt="Selected microcontroller: STC8G1K08A" />
+  <img src="https://img.shields.io/badge/Architecture-8051%20(1T)-0F766E?style=flat-square" alt="Architecture: single-clock 8051" />
+  <img src="https://img.shields.io/badge/EDA-KiCad%2010-314CB0?style=flat-square&logo=kicad&logoColor=white" alt="Schematic and PCB editor: KiCad 10" />
+  <img src="https://img.shields.io/badge/Build-PlatformIO-F5822A?style=flat-square&logo=platformio&logoColor=white" alt="Firmware build system: PlatformIO" />
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Candidate-STC8H1K08-64748b?style=flat-square" alt="Candidate microcontroller, not selected: STC8H1K08" />
+  <img src="https://img.shields.io/badge/Candidate-CH32V003-64748b?style=flat-square" alt="Candidate microcontroller, not selected: CH32V003" />
+</p>
+<p align="center">
+  <a href="https://commons.wikimedia.org/wiki/File:RISC-V-logo.svg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/RISC-V-logo.svg" alt="RISC-V logo" width="160" />
+  </a>
+  <br /><sub>STC8H1K08 and CH32V003 were evaluated but not selected. The RISC-V mark identifies the architecture of the CH32V003 candidate only. It does not indicate endorsement by RISC-V.</sub>
+</p>
 
-## Repository layout
+## Current status
 
-```text
-.
-├── docs/                   Documentation, in Indonesian
-│   ├── rangkaian.md        Pin map, connectors, relay behaviour
-│   ├── bom.md              Circuit parts and what was actually bought
-│   ├── schematic/          PDF and PNG exported from KiCad
-│   ├── images/             Prototype photo, purchase report
-│   ├── datasheets/         STC8G series manual
-│   └── archive/            Superseded drafts and the early price study
-├── hardware/
-│   ├── STC8_BoxTimer/      Current KiCad project
-│   ├── archive/            Previous KiCad project
-│   └── third-party/        Downloaded symbols, footprints and adapters
-└── firmware/               PlatformIO project for the STC8G1K08A
-```
+**Phase:** prototype. The schematic, component purchasing and protoboard assembly are complete. The firmware and the PCB layout are in development.
 
-## Open issues
+### Current design considerations
 
-1. **The relay is on by default.** R8 pulls the gate of Q1 up to 5 V, and P5.5 is high-impedance after power-on, so K1 closes until firmware drives the pin low. [Details and suggested fix](docs/rangkaian.md#perilaku-relay).
-2. **There is no independent interlock.** J3 only acts on the relay coil. It does not help if the relay contacts weld shut, and a broken J3 wire leaves the relay free to turn on.
-3. **Mains and 5 V share the protoboard.** J2 ("AC Terminal") is on the same board as the low-voltage circuit, which the [earlier design notes](docs/archive/schematic-optimized-v1.md#6-batas-subsistem-ac--uv-c) ruled out.
-4. **The purchased lamp is not germicidal.** BLB lamps emit UV-A around 365 nm. Germicidal lamps emit UV-C around 254 nm.
-5. **The firmware is empty**, and the board has no recorded test results.
+- Modular removable rack concept for different item sizes.
+- STC8G1K08A controller with a 16x2 I2C display, two buttons, a buzzer and one relay output.
+- UV-C hardware, ballast/driver, enclosure, interlock, and independent cutoff need careful specification before any powered test.
 
 ## Safety and scope
 
-Mains voltage can kill, and UV-C injures eyes and skin. Before any powered lamp test, the box needs an opaque enclosure, a mains-rated door interlock that works without the microcontroller, and a review by a competent person.
+**UV-C radiation and mains voltage can cause serious injury.** Do not operate an exposed UV-C source. Any future prototype must be reviewed for an opaque enclosure, fail-safe door interlock, independent safety cutoff, and appropriate electrical protection. Do not claim sterilization without suitable process and microbiological validation.
 
-This is an educational prototype. Nothing here shows that it sterilizes or disinfects anything, and it must not be used to treat medical instruments, food utensils or anything else that has to be sterile.
+This repository is for educational and study-assignment purposes. The prototype is preliminary and is not intended for commercial use.
 
 ## License
 
-Original work in this repository is released under [The Unlicense](LICENSE). The files in [hardware/third-party](hardware/third-party/README.md) and the STC datasheet belong to their respective owners.
+Original work in this repository is released under [The Unlicense](LICENSE). Files in [`hardware/third-party/`](hardware/third-party/README.md), the STC datasheet and the linked reference images remain under their own terms.

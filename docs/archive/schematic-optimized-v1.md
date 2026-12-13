@@ -1,6 +1,6 @@
 # Catatan Skematik Optimasi v1.6
 
-> **Arsip.** Dokumen ini sudah digantikan oleh [rangkaian.md](../rangkaian.md) dan tidak lagi diperbarui.
+> **Arsip.** Dokumen ini sudah digantikan oleh [README STC8_BoxTimer](../../hardware/STC8_BoxTimer/README.md) dan tidak lagi diperbarui.
 
 > **Status:** engineering review draft. Diagram ini memperbarui skematik agar sesuai dengan **STC8G1K08A-36I-DFN8** yang dipilih. Diagram belum menjadi desain produksi atau instruksi pengkabelan PLN/ballast.
 

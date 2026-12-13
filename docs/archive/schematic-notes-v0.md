@@ -1,6 +1,6 @@
 # Catatan Skematik Elektronik v0.2
 
-> **Arsip.** Dokumen ini sudah digantikan oleh [rangkaian.md](../rangkaian.md) dan tidak lagi diperbarui.
+> **Arsip.** Dokumen ini sudah digantikan oleh [README STC8_BoxTimer](../../hardware/STC8_BoxTimer/README.md) dan tidak lagi diperbarui.
 
 > **Status:** draft untuk review, bukan skematik final siap produksi.  
 > **Ruang lingkup:** rangkaian kontrol low-voltage 5 V, antarmuka LCD I²C, input status pintu, dan dua alternatif penggerak relay. Rangkaian kabel PLN/ballast UV-C tidak dirinci di dokumen ini.

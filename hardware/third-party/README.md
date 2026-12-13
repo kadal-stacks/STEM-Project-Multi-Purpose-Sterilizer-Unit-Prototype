@@ -1,10 +1,10 @@
-# Third-party hardware files
+# Pustaka pihak ketiga
 
-These files were downloaded and are not covered by this repository's Unlicense.
+Berkas di folder ini berasal dari pihak lain dan tidak tercakup oleh lisensi Unlicense repository.
 
-| Folder | Contents | Source | Used by |
+| Folder | Isi | Sumber | Digunakan oleh |
 |---|---|---|---|
-| [B4B-XH-A](B4B-XH-A) | Symbol, footprint and 3D model for the JST B4B-XH-A 4-pin header | SnapEDA download; check its terms before redistributing | `archive/Multi-Purpose-Sterilizer` |
-| [smd2dip](smd2dip) | SOP16, SSOP16, SSOP20 and QFN32 to DIP adapter boards | Lin Ke-Fong; its [README](smd2dip/README.md) allows any use | Reference only |
+| [B4B-XH-A](B4B-XH-A/README.md) | Konektor JST XH 4 pin | Unduhan SnapEDA | Proyek arsip `Multi-Purpose-Sterilizer` |
+| [smd2dip](smd2dip/README.md) | Adapter SOP16, SSOP16, SSOP20, dan QFN32 ke DIP | Lin Ke-Fong, bebas digunakan | Referensi saja |
 
-None of the `smd2dip` adapters fits the SOP8 microcontroller in this project. The prototype uses a purchased SOP8 adapter.
+README di dalam `smd2dip` merupakan dokumen asli dari pembuat adapter tersebut.

@@ -1,6 +1,6 @@
-# Headers
+# Header
 
-Project headers go here, in the same layout as `src/`:
+Folder ini disediakan untuk deklarasi fungsi, tipe data, dan konstanta yang dipakai oleh beberapa berkas. Susunannya mengikuti folder [src](../src/README.md).
 
 ```text
 include/
@@ -9,6 +9,4 @@ include/
 └── utils/
 ```
 
-PlatformIO adds this folder to the include path, so a driver header is included with `#include "drivers/relay.h"`. There are no headers yet.
-
-Code inside `lib/` does not see this folder by default. A library has to carry its own headers.
+PlatformIO memasukkan folder ini ke jalur pencarian header, sehingga header dapat dipanggil dengan `#include "drivers/relay.h"`.
