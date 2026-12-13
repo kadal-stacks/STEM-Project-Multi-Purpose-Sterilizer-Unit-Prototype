@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Library") (type "KiCad") (uri "${KIPRJMOD}/Library.pretty") (options "") (descr ""))
+	(lib (name "B4B-XH-A_LF__SN_") (type "KiCad") (uri "${KIPRJMOD}/../../third-party/B4B-XH-A") (options "") (descr ""))
+)
